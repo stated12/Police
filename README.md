@@ -10,6 +10,9 @@ Next.js 15 + Supabase + Razorpay. 100 courses, 20 lessons each, 8-question final
 5. **Razorpay**: put *test* keys in env. Add a webhook to `https://YOUR-DOMAIN/api/webhook` with events `order.paid` and `refund.processed`, using the same secret as `RAZORPAY_WEBHOOK_SECRET`. Turn on automatic payment capture. Switch to live keys after KYC.
 6. **Vercel**: push to GitHub, import, add the same env variables, deploy.
 
+## Admin
+Supabase > Authentication > Users > Add user (tick Auto Confirm). Set `ADMIN_EMAILS` to that email in Vercel and redeploy. Sign in at `/login`, open `/admin`, tap **Load courses**. The page also shows paid orders, revenue, certificates and enquiries.
+
 ## Before launch
 - Fill the `REPLACE` values in `lib/site.js`. Razorpay reviews contact, terms, privacy, refund and delivery pages.
 - Lead Mentor: save his own scanned signature (transparent PNG) as `public/mentor-signature.png`. Until then certificates show a blank signing line above his name. Add verified credentials in `app/mentor/page.js`.

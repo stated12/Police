@@ -6,7 +6,7 @@ export const metadata = { title: "All courses" };
 export default async function Courses({ searchParams }) {
   const { q = "", category = "" } = await searchParams;
   const db = await userClient();
-  const { data } = await db.from("courses").select("slug,title,category,level,price_inr,summary").order("id").limit(500);
+  const { data, error } = await db.from("courses").select("slug,title,category,level,price_inr,summary").order("id").limit(500);
   const all = data || [];
   const cats = [...new Set(all.map((c) => c.category))];
   const list = all.filter((c) =>
@@ -22,6 +22,8 @@ export default async function Courses({ searchParams }) {
         </select>
         <button className="btn">Search</button>
       </form>
+      {error && <p><strong>Courses could not be loaded. Please try again shortly.</strong></p>}
+      {!error && !all.length && <p>Courses are being added. Please check back soon.</p>}
       <p>{list.length} courses</p>
       <div className="grid">{list.map((c) => <CourseCard key={c.slug} c={c} />)}</div>
     </>

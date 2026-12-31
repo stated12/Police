@@ -1,6 +1,10 @@
 import Link from "next/link";
+import { Inter, Merriweather } from "next/font/google";
 import "./globals.css";
 import { site } from "@/lib/site";
+
+const sans = Inter({ subsets: ["latin"], variable: "--sans" });
+const serif = Merriweather({ subsets: ["latin"], weight: ["700", "900"], variable: "--serif" });
 
 export const metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
@@ -8,25 +12,23 @@ export const metadata = {
   description: "Online courses in police leadership, law, public safety and modern policing from a private learning academy in India.",
 };
 
+const links = [["/courses", "Courses"], ["/pricing", "Pricing"], ["/about", "About"], ["/mentor", "Lead Mentor"], ["/verify", "Verify Certificate"], ["/dashboard", "My Learning"]];
+
 export default function Layout({ children }) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <header>
-          <nav>
-            <Link href="/" className="brand">★ {site.name}</Link>
-            <Link href="/courses">Courses</Link>
-            <Link href="/pricing">Pricing</Link>
-            <Link href="/about">About</Link>
-            <Link href="/mentor">Lead Mentor</Link>
-            <Link href="/verify">Verify Certificate</Link>
-            <Link href="/dashboard">My Learning</Link>
-          </nav>
+          <div className="wrap bar">
+            <Link href="/" className="brand"><img src="/logo.png" alt="" /><span>Private Police<small>Learning Academy</small></span></Link>
+            <Link href="/login" className="btn small">Sign in</Link>
+          </div>
+          <nav className="wrap">{links.map(([h, t]) => <Link key={h} href={h}>{t}</Link>)}</nav>
         </header>
         <main>{children}</main>
         <footer>
-          <div className="in">
-            <p>{site.motto}</p>
+          <div className="wrap">
+            <p><strong>{site.motto}</strong></p>
             <p>{site.disclaimer}</p>
             <p>
               <Link href="/contact">Contact</Link>
